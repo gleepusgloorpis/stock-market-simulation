@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Stock Market Simulation</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#434353;
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+
+#game{
+    background:rgb(202, 230, 244);
+    padding:4vw;
+    border-radius:16px;
+    width:90%;
+    max-width:900px;
+    box-shadow:0 10px 25px rgb(22, 27, 40);
+}
+
+
+h2{
+    font-size:clamp(28px,3vw,42px);
+    margin-bottom:10px;
+}
+
+
+#text{
+    font-size:clamp(18px,2vw,26px);
+    margin-bottom:30px;
+}
+
+
+button{
+    display:block;
+    width:80%;
+    max-width:500px;
+    margin:14px auto;
+    padding:16px;
+    font-size:clamp(16px,1.8vw,22px);
+    border:none;
+    border-radius:14px;
+    background:#3f546d;
+    color:rgb(238, 240, 255);
+    cursor:pointer;
+    transition:all 0.25s ease;
+}
+
+
+button:hover{
+    transform:scale(1.08);
+    background:#57749a;
+    box-shadow:0 6px 16px rgba(0,0,0,0.25);
+}
+
+
+#restart{
+    font-size:14px;
+    padding:10px 18px;
+    background:#315164;
+}
+
+#restart:hover{
+    background:#426e87;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<h2>Stock Market Simulation</h2>
+
+<p id="text"></p>
+
+<div id="choices"></div>
+
+<div id="restartContainer"></div>
+
+</div>
+
+<script>
+
+const scenarios = {
+
+1:{
+text:"It's 1928. You have some savings and the stock market is booming.",
+choices:[
+{ text:"Invest all your savings in stocks", next:2 },
+{ text:"Invest half your savings", next:2 },
+{ text:"Keep your money safe", next:5 }
+]
+},
+
+2:{
+text:"A friend tells you that you can borrow money to buy more stocks (buying on margin).",
+choices:[
+{ text:"Borrow money to buy more stocks", next:3 },
+{ text:"Only invest what you have", next:4 }
+]
+},
+
+3:{
+text:"The stock market keeps rising and your investments double.",
+choices:[
+{ text:"Sell now and take profits", next:6 },
+{ text:"Hold stocks for more gains", next:7 }
+]
+},
+
+4:{
+text:"Your investment grows steadily.",
+choices:[
+{ text:"Sell and enjoy profits", next:6 },
+{ text:"Hold for more gains", next:7 }
+]
+},
+
+5:{
+text:"You didn’t invest. Friends are getting rich.",
+choices:[
+{ text:"Stick with your decision", next:8 },
+{ text:"Jump in and invest now", next:2 }
+]
+},
+
+6:{
+text:"The market crashes in October 1929, but you sold earlier. Your savings are safe.",
+choices:[]
+},
+
+7:{
+text:"The market crashes. You lose much of your savings.",
+choices:[]
+},
+
+8:{
+text:"You kept your money safe. You didn't lose, but you didn't gain.",
+choices:[]
+}
+
+}
+
+function loadScenario(id){
+
+const scenario = scenarios[id]
+
+document.getElementById("text").innerText = scenario.text
+
+const choicesDiv = document.getElementById("choices")
+choicesDiv.innerHTML = ""
+
+const restartDiv = document.getElementById("restartContainer")
+restartDiv.innerHTML = ""
+
+scenario.choices.forEach(choice =>{
+
+const button = document.createElement("button")
+button.innerText = choice.text
+
+button.onclick = () => loadScenario(choice.next)
+
+choicesDiv.appendChild(button)
+
+})
+
+
+if(scenario.choices.length === 0){
+
+const restartButton = document.createElement("button")
+restartButton.innerText = "Restart?"
+restartButton.id = "restart"
+
+restartButton.onclick = () => loadScenario(1)
+
+restartDiv.appendChild(restartButton)
+
+}
+
+}
+
+loadScenario(1)
+
+</script>
+
+</body>
+</html>
